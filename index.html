@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AIHI  – EdTech & IT Consulting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="EdTech & IT consulting partner with 13 years of experience helping institutions and businesses modernize learning and technology." />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #111827;
+      --border: rgba(156, 163, 175, 0.2);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1d2538 0, #050816 50%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top bar */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0%, #a5b4fc, #4f46e5);
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+    }
+
+    .logo-text-main {
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      font-size: 18px;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-cta span {
+      display: none;
+    }
+
+    .nav-cta a {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 0 0, rgba(148, 163, 184, 0.25), transparent);
+      font-weight: 500;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta a:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(248, 250, 252, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #a5b4fc, #4f46e5, #22c1c3);
+      -webkit-background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      box-shadow: 0 14px 35px rgba(79, 70, 229, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.8);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    /* Right hero card */
+    .hero-card {
+      border-radius: 24px;
+      padding: 18px 18px 18px;
+      background: radial-gradient(circle at top, #1e293b, #020617 55%, #020617 100%);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      position: relative;
+      overflow: hidden;
+      min-height: 240px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background:
+        radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.2), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(129, 140, 248, 0.2), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .hero-tagline {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .hero-highlight {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-highlight span {
+      color: #a5b4fc;
+    }
+
+    .hero-minitext {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-stat-value {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-stat-value span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+      font-size: 11px;
+    }
+
+    .hero-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(79, 70, 229, 0.25), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.9);
+      border-color: rgba(129, 140, 248, 0.6);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .service-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Stats & trust */
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .stats-card,
+    .testimonial-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 16px 16px 18px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .stat-block {
+      flex: 1;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .stat-value span {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .stats-footnote {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .quote {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .quote::before,
+    .quote::after {
+      content: "“";
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    .quote::after {
+      content: "”";
+    }
+
+    .quote-author {
+      font-size: 12px;
+      color: #e5e7eb;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .quote-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .contact-form {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 16px 16px 18px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.8);
+    }
+
+    .field-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.8);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .contact-hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .contact-side {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding-left: 0;
+      font-size: 13px;
+    }
+
+    .contact-list li {
+      margin-bottom: 6px;
+    }
+
+    .contact-label {
+      color: #e5e7eb;
+      font-weight: 500;
+      margin-right: 4px;
+    }
+
+    .contact-highlight {
+      font-size: 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .contact-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.8);
+      margin-top: 36px;
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer a {
+      color: var(--muted);
+    }
+
+    /* Responsiveness */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      }
+
+      .services {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav-cta span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 18px 16px 40px;
+      }
+
+      .nav {
+        margin-bottom: 28px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .services {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-cta span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Top bar -->
+    <header class="nav">
+      <div class="logo">
+        <div class="logo-mark">T</div>
+        <div>
+          <div class="logo-text-main">AIHI</div>
+          <div class="logo-text-sub">EdTech &amp; IT Consulting • Since 2012</div>
+        </div>
+      </div>
+      <div class="nav-cta">
+        <span>Ready in 2–3 business days</span>
+        <a href="#contact">Book a free call</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="pill-dot"></span>
+          13+ years of trusted delivery in EdTech &amp; IT
+        </div>
+        <h1 class="hero-title">
+          Modern learning &amp; technology, <span>built for growth.</span>
+        </h1>
+        <p class="hero-subtitle">
+          AIHI is an <strong>EdTech and IT consulting partner</strong> helping institutions and businesses
+          design, build and scale digital learning platforms, cloud-native systems, and high-performing teams.
+        </p>
+
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+            Schedule a strategy call
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+            View consulting services
+          </button>
+        </div>
+
+        <p class="hero-note">
+          <strong>Typical outcomes:</strong> faster releases, smoother student experiences, and IT that finally
+          aligns with business goals.
+        </p>
+      </div>
+
+      <aside class="hero-card" aria-hidden="true">
+        <div class="hero-card-inner">
+          <div class="hero-tagline">What we unlock for you</div>
+
+          <div class="hero-grid">
+            <div>
+              <div class="hero-highlight">
+                Digital learning and IT that <span>actually works together.</span>
+              </div>
+              <div class="hero-minitext">
+                Architecture, platforms, and teams that are simple to run, easy to scale, and loved by learners and stakeholders.
+              </div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-label">Proven experience</div>
+              <div class="hero-stat-value">
+                13+ yrs <span>in EdTech &amp; IT delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-footer">
+            <span>Strategy • Architecture • Delivery • Training</span>
+            <span class="hero-pill">
+              <span class="hero-pill-dot"></span>
+              From idea to production
+            </span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Services</div>
+          <h2 class="section-title">Where AIHI can help</h2>
+        </div>
+      </div>
+
+      <div class="services">
+        <article class="service-card">
+          <div class="service-icon">📚</div>
+          <h3 class="service-title">End-to-end EdTech solutions</h3>
+          <p class="service-desc">
+            Design and implement learning platforms, LMS extensions, and digital classrooms that are intuitive for
+            learners and maintainable for your team.
+          </p>
+          <div class="service-tags">
+            <span class="tag">LMS &amp; digital learning</span>
+            <span class="tag">Student journeys</span>
+            <span class="tag">Analytics &amp; reporting</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🧩</div>
+          <h3 class="service-title">IT architecture &amp; modernization</h3>
+          <p class="service-desc">
+            Simplify complex systems, move to the cloud, and align your stack with your roadmap—without disrupting
+            day‑to‑day operations.
+          </p>
+          <div class="service-tags">
+            <span class="tag">Cloud &amp; DevOps</span>
+            <span class="tag">System integration</span>
+            <span class="tag">Legacy to modern</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🤝</div>
+          <h3 class="service-title">Advisory &amp; fractional leadership</h3>
+          <p class="service-desc">
+            Get hands-on guidance from experienced technology leaders for strategy, delivery, and building the right
+            internal capabilities.
+          </p>
+          <div class="service-tags">
+            <span class="tag">CTO/CIO advisory</span>
+            <span class="tag">Team coaching</span>
+            <span class="tag">Delivery oversight</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stats / Trust -->
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Impact</div>
+          <h2 class="section-title">Results we focus on</h2>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="stats-card">
+          <p class="hero-minitext">
+            For over a decade, we’ve helped educational institutions and growing companies ship safer, more reliable
+            technology—without burning out their teams.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-block">
+              <div class="stat-label">Experience</div>
+              <div class="stat-value">13+ yrs <span>in consulting</span></div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-label">Engagements</div>
+              <div class="stat-value">50+ <span>projects guided</span></div>
+            </div>
+          </div>
+
+          <p class="stats-footnote">
+            We combine deep EdTech context, modern engineering practices, and practical change management so you see
+            value quickly—not months later.
+          </p>
+        </div>
+
+        <aside class="testimonial-card">
+          <div class="contact-highlight">
+            <span class="contact-dot"></span>
+            Clients work with us for multiple phases of their roadmap.
+          </div>
+          <p class="quote">
+            AIHI helped us turn a fragmented set of tools into a cohesive learning platform. Adoption went up,
+            support tickets went down, and our team finally had a clear technical direction.
+          </p>
+          <div>
+            <div class="quote-author">Head of Learning &amp; Development</div>
+            <div class="quote-role">Higher education client</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Tell us about your EdTech or IT challenge</h2>
+        </div>
+      </div>
+
+      <div class="contact">
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will get back to you shortly.');">
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name*</label>
+              <input id="name" type="text" required placeholder="Your full name" />
+            </div>
+            <div class="field">
+              <label for="company">Organisation</label>
+              <input id="company" type="text" placeholder="School, university, or company" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email*</label>
+              <input id="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="topic">Focus area</label>
+              <input id="topic" type="text" placeholder="e.g. LMS, cloud, data, team coaching…" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">What would you like to improve?</label>
+            <textarea id="message" placeholder="Briefly describe your goals, timelines, and current challenges."></textarea>
+          </div>
+
+          <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary">Request a free 30‑min consultation</button>
+            <p class="contact-hint">We typically respond within one business day.</p>
+          </div>
+        </form>
+
+        <div class="contact-side">
+          <p>
+            Prefer email or a quick call?<br />
+            Use the details below and we’ll coordinate a time that works.
+          </p>
+          <ul class="contact-list">
+            <li><span class="contact-label">Email:</span> hello@techleadsit.com</li>
+            <li><span class="contact-label">Phone:</span> +91-00000-00000</li>
+            <li><span class="contact-label">Location:</span> Remote-first, serving clients globally</li>
+          </ul>
+          <p class="hero-minitext">
+            Every engagement starts with understanding your context, constraints, and success metrics—then we design a
+            plan that fits your team and budget.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>© <span id="year"></span> AIHI. All rights reserved.</div>
+      <div class="footer-links">
+        <span>EdTech &amp; IT consulting partner since 2012.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
